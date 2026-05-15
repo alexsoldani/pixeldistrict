@@ -87,7 +87,7 @@ export function MissionDashboard() {
   const sectionReveal = useScrollReveal();
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[#020b18] text-slate-100">
+    <main className="min-h-screen overflow-hidden bg-[#020b18] text-slate-100 scanline-overlay">
       <nav className="sticky top-0 z-40 border-b border-[#17365b] bg-[#041224]/95 px-4 backdrop-blur-sm">
         <div className="mx-auto flex max-w-[1536px] flex-wrap items-center justify-between gap-3 py-3 md:flex-nowrap md:gap-4">
           <div className="flex items-center gap-3 border border-[#1d436d] bg-[#071b32] px-3 py-2">
@@ -168,6 +168,29 @@ export function MissionDashboard() {
             sizes="(min-width: 640px) 100vw, 0vw"
             className="hidden object-cover object-center sm:block"
           />
+          <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+            {[
+              { left: "10%", delay: "0s", size: "2px", color: "#FF8A00" },
+              { left: "25%", delay: "3s", size: "3px", color: "#00F5A0" },
+              { left: "45%", delay: "6s", size: "2px", color: "#C6FF00" },
+              { left: "60%", delay: "2s", size: "2px", color: "#FF8A00" },
+              { left: "75%", delay: "5s", size: "3px", color: "#00F5A0" },
+              { left: "88%", delay: "8s", size: "2px", color: "#C6FF00" },
+            ].map((particle, i) => (
+              <div
+                key={i}
+                className="particle"
+                style={{
+                  left: particle.left,
+                  bottom: "0",
+                  width: particle.size,
+                  height: particle.size,
+                  backgroundColor: particle.color,
+                  animationDelay: particle.delay,
+                }}
+              />
+            ))}
+          </div>
           <div className="absolute inset-0 bg-gradient-to-b from-[#031125]/15 via-[#031125]/20 to-[#020b18]" />
         </div>
 

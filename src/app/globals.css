@@ -41,8 +41,12 @@ html {
   }
   .bar-fill,
   .slide-up,
-  .pulse-metric {
+  .pulse-metric,
+  .particle {
     animation: none;
+  }
+  .scanline-overlay::after {
+    display: none;
   }
 }
 
@@ -71,6 +75,33 @@ html {
 }
 .pulse-metric {
   animation: pulse-metric 4s steps(1) infinite;
+}
+
+.scanline-overlay::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 1px,
+    rgba(0, 0, 0, 0.03) 1px,
+    rgba(0, 0, 0, 0.03) 2px
+  );
+}
+
+@media (max-width: 639px) {
+  .scanline-overlay::after {
+    display: none;
+  }
+}
+
+.particle {
+  position: absolute;
+  animation: float-up 12s steps(8) infinite;
+  opacity: 0;
 }
 
 ::selection {
