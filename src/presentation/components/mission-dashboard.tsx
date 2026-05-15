@@ -1,6 +1,10 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { useScrollReveal } from "@/presentation/hooks/use-scroll-reveal";
+import { useCountUp } from "@/presentation/hooks/use-count-up";
 import {
   arjGoals,
   baptismTenure,
@@ -79,6 +83,9 @@ function SectionTitle({
 }
 
 export function MissionDashboard() {
+  const metricReveal = useScrollReveal();
+  const sectionReveal = useScrollReveal();
+
   return (
     <main className="min-h-screen overflow-hidden bg-[#020b18] text-slate-100">
       <nav className="sticky top-0 z-40 border-b border-[#17365b] bg-[#041224]/95 px-4 backdrop-blur-sm">
@@ -178,14 +185,18 @@ export function MissionDashboard() {
               {districtHero.tagline}
             </p>
 
-            <div className="mission-metrics-grid mx-auto mt-6 grid w-full max-w-3xl gap-3">
+            <div ref={metricReveal.ref as React.RefObject<HTMLDivElement>} className="mission-metrics-grid mx-auto mt-6 grid w-full max-w-3xl gap-3">
               {districtMetrics.map((metric) => (
                 <div
                   key={metric.id}
                   className={`min-w-0 border bg-[#071b32]/80 p-3 ${toneClasses[metric.tone]}`}
                 >
-                  <p className="font-display text-xl text-white">
-                    {metric.value}
+                  <p className="font-display text-xl text-white pulse-metric">
+                    {/^\d+$/.test(metric.value) ? (
+                      <MetricValue end={parseInt(metric.value)} shouldStart={metricReveal.isRevealed} />
+                    ) : (
+                      metric.value
+                    )}
                   </p>
                   <p className="mt-1 text-xs font-semibold uppercase">
                     {metric.label}
@@ -233,13 +244,16 @@ export function MissionDashboard() {
         </div>
       </section>
 
-      <div className="mx-auto grid max-w-[1536px] gap-4 px-4 py-4 sm:px-8 lg:grid-cols-12">
+      <div ref={sectionReveal.ref as React.RefObject<HTMLDivElement>} className="mx-auto grid max-w-[1536px] gap-4 px-4 py-4 sm:px-8 lg:grid-cols-12">
         <section className="lg:col-span-12">
           <div className="grid gap-3 md:grid-cols-3">
-            {executiveSignals.map((signal) => (
+            {executiveSignals.map((signal, index) => (
               <article
                 key={signal.id}
-                className="border border-[#21466f] bg-[#071d35]/88 p-4"
+                className={`border border-[#21466f] bg-[#071d35]/88 p-4 ${
+                  sectionReveal.isRevealed ? "slide-up" : "opacity-0 translate-y-4"
+                }`}
+                style={{ animationDelay: `${index * 60}ms` }}
               >
                 <p className="font-display text-[0.62rem] uppercase text-amber-300">
                   {signal.label}
@@ -258,7 +272,7 @@ export function MissionDashboard() {
         <SectionCard className="lg:col-span-3" id="diagnostico">
           <SectionTitle icon="📊" title="Classificação GER" />
           <div className="space-y-3">
-            {memberClassifications.map((item) => (
+            {memberClassifications.map((item, index) => (
               <div key={item.id}>
                 <div className="mb-1 flex items-center justify-between gap-3 text-sm">
                   <span className={toneClasses[item.tone]}>{item.label}</span>
@@ -274,8 +288,11 @@ export function MissionDashboard() {
                         : barClasses[
                             item.tone === "blue" ? "cyan" : item.tone
                           ]
-                    }`}
-                    style={{ width: item.percentage }}
+                    } ${sectionReveal.isRevealed ? "bar-fill" : ""}`}
+                    style={{
+                      width: sectionReveal.isRevealed ? item.percentage : "0%",
+                      animationDelay: `${index * 80}ms`,
+                    }}
                   />
                 </div>
               </div>
@@ -331,7 +348,7 @@ export function MissionDashboard() {
         <SectionCard className="lg:col-span-3" id="metas">
           <SectionTitle icon="🎯" title="Metas Missionárias" />
           <div className="space-y-3">
-            {arjGoals.map((goal) => (
+            {arjGoals.map((goal, index) => (
               <div key={goal.id} className="border border-[#17365b] bg-[#04162b] p-3">
                 <div className="flex items-start justify-between gap-3">
                   <div>
@@ -348,8 +365,11 @@ export function MissionDashboard() {
                 </div>
                 <div className="mt-3 h-2 border border-[#17365b] bg-[#031125]">
                   <div
-                    className={`h-full ${barClasses[goal.tone]}`}
-                    style={{ width: `${goal.progress}%` }}
+                    className={`h-full ${barClasses[goal.tone]} ${sectionReveal.isRevealed ? "bar-fill" : ""}`}
+                    style={{
+                      width: sectionReveal.isRevealed ? `${goal.progress}%` : "0%",
+                      animationDelay: `${index * 80}ms`,
+                    }}
                   />
                 </div>
               </div>
@@ -416,6 +436,11 @@ export function MissionDashboard() {
       </div>
     </main>
   );
+}
+
+function MetricValue({ end, shouldStart }: { end: number; shouldStart: boolean }) {
+  const value = useCountUp(end, 800, shouldStart);
+  return <>{value}</>;
 }
 
 function MetricBars({

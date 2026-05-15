@@ -1,10 +1,17 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   districtMetrics,
   memberClassifications,
 } from "@/infrastructure/static-mission-dashboard";
 import { MissionDashboard } from "./mission-dashboard";
+
+vi.mock("@/presentation/hooks/use-scroll-reveal", () => ({
+  useScrollReveal: () => ({ ref: { current: null }, isRevealed: true }),
+}));
+vi.mock("@/presentation/hooks/use-count-up", () => ({
+  useCountUp: (end: number) => end,
+}));
 
 describe("MissionDashboard", () => {
   it("renders the district identity and canonical church names", () => {

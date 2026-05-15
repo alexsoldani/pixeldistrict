@@ -39,6 +39,38 @@ html {
   html {
     scroll-behavior: auto;
   }
+  .bar-fill,
+  .slide-up,
+  .pulse-metric {
+    animation: none;
+  }
+}
+
+@keyframes bar-fill {
+  from { width: 0%; }
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse-metric {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; }
+}
+@keyframes float-up {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  25% { opacity: 0.5; }
+  100% { transform: translateY(-200px) translateX(20px); opacity: 0; }
+}
+
+.bar-fill {
+  animation: bar-fill 600ms steps(8) forwards;
+}
+.slide-up {
+  animation: slide-up 400ms steps(4) forwards;
+}
+.pulse-metric {
+  animation: pulse-metric 4s steps(1) infinite;
 }
 
 ::selection {
