@@ -125,3 +125,28 @@ html {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+.pixel-lift {
+  transition: box-shadow 80ms steps(2), background-color 0ms;
+}
+.pixel-lift:hover {
+  box-shadow: 0 14px 0 0 rgb(0 0 0 / 0.18);
+  background-color: rgba(10, 35, 66, 0.9);
+}
+
+.nav-scan {
+  position: relative;
+}
+.nav-scan::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #ff8a00;
+  transition: width 200ms steps(4);
+}
+.nav-scan:hover::after {
+  width: 100%;
+}

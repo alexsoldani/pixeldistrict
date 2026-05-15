@@ -103,13 +103,13 @@ export function MissionDashboard() {
           </div>
 
           <div className="hidden items-center gap-8 text-sm font-semibold text-slate-300 md:flex">
-            <a className="text-amber-300" href="#inicio">
+            <a className="nav-scan text-amber-300" href="#inicio">
               Início
             </a>
-            <a href="#diagnostico">Diagnóstico</a>
-            <a href="#metas">Metas</a>
-            <a href="#smart">Plano SMART</a>
-            <a href="#fofa">Relatórios</a>
+            <a className="nav-scan" href="#diagnostico">Diagnóstico</a>
+            <a className="nav-scan" href="#metas">Metas</a>
+            <a className="nav-scan" href="#smart">Plano SMART</a>
+            <a className="nav-scan" href="#fofa">Relatórios</a>
           </div>
 
           <div className="order-3 grid w-full grid-cols-4 gap-2 border-t border-[#17365b] pt-3 text-center text-[0.68rem] font-semibold text-slate-300 md:hidden">
@@ -213,7 +213,7 @@ export function MissionDashboard() {
             {churches.map((church) => (
               <article
                 key={church.id}
-                className={`group flex items-center gap-3 border bg-[#06182f]/92 p-3 ${toneClasses[church.accent]}`}
+                className={`pixel-lift flex items-center gap-3 border bg-[#06182f]/92 p-3 ${toneClasses[church.accent]}`}
               >
                 <div className="relative size-16 shrink-0 overflow-hidden border border-current bg-[#031125]">
                   <Image
@@ -221,7 +221,7 @@ export function MissionDashboard() {
                     alt={church.imageAlt}
                     fill
                     sizes="64px"
-                    className="object-cover transition-transform duration-300 group-hover:scale-110"
+                    className="object-cover"
                   />
                 </div>
                 <div className="min-w-0 flex-1">
