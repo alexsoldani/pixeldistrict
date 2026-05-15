@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Distrito de Itatiaia | Planejamento Missionário 2026
 
-## Getting Started
+## Vision
 
-First, run the development server:
+A dashboard for the IASD Itatiaia district (Duque de Caxias - ARJ), presenting the 2026 missionary planning with church metrics, member classifications, SWOT analysis, ARJ goals, SMART action plans, and financial snapshots.
+
+## Design
+
+Deep blue dashboard with neon orange accents, pixel fonts (Pixelify Sans + Press Start 2P), and a 32-bit pixel art visual system — sharp edges, flat colors, no blur or glow.
+
+## Features
+
+- District overview with hero image and key metrics
+- Per-church cards (Itatiaia, Sarapuí, Copacabana DC, Dr. Laureano)
+- Member classification breakdown with progress bars
+- ARJ missionary goals with progress tracking
+- SMART action plans with timing and targets
+- Demographic profile and baptism tenure analysis
+- SWOT quadrant analysis (FOFA Distrital)
+- Financial fidelity snapshots with growth indicators
+- Pastor login → admin dashboard for content management
+- Newsletter signup backend (API + Supabase persistence)
+- Fallback to localStorage when Supabase is unavailable
+
+## Tech Stack
+
+- **Next.js 16** with App Router
+- **TypeScript** + **React**
+- **Tailwind CSS v4** with design tokens
+- **Supabase** (auth, Postgres, admin allowlist)
+- **Vite** (test runner)
+
+## Architecture
+
+Clean Architecture layers: `domain/`, `application/`, `infrastructure/`, `presentation/`. Domain types are framework-free. Static data powers the dashboard; Supabase is optional for the admin panel.
+
+## Locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev -- --hostname 127.0.0.1 --port 3001
+npm run lint
+npm test
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Public: `http://127.0.0.1:3001`
+- Admin: `http://127.0.0.1:3001/admin`
+- Login: `http://127.0.0.1:3001/login`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Supabase
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Optional. Without `.env.local`, the app falls back to localStorage. With Supabase, `/admin` is auth-protected and persists to Postgres. See `.env.example` and `docs/SUPABASE_SETUP.md`.
 
-## Learn More
+## Docs
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **[Project Handoff](docs/PROJECT_HANDOFF.md)** — current state and next steps
+- **[Design System](docs/DESIGN_SYSTEM.md)** — colors, typography, pixel art rules
+- **[Clean Architecture](docs/CLEAN_ARCHITECTURE.md)** — layer responsibilities
+- **[Supabase Setup](docs/SUPABASE_SETUP.md)** — database, auth, deployment
+- **[Vercel Deployment](docs/VERCEL_DEPLOYMENT.md)** — production deploy flow

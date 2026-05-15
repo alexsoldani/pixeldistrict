@@ -1,0 +1,60 @@
+insert into public.site_content (
+  id,
+  title,
+  subtitle,
+  church_name,
+  focus_label,
+  focus_text,
+  location_label,
+  location_text,
+  tone_label,
+  tone_text,
+  newsletter_title,
+  newsletter_description
+) values (
+  'default',
+  'Agenda de Cultos',
+  'Pr. Alexandre Soldani',
+  'Igreja Adventista do Sétimo Dia de Itatiaia',
+  'FOCO',
+  'Próximos cultos',
+  'LOCAL',
+  'Templo principal',
+  'TOM',
+  'Claro e pastoral',
+  'Newsletter pastoral',
+  'Receba mensagens pastorais, avisos importantes e lembretes dos próximos cultos.'
+) on conflict (id) do update set
+  title = excluded.title,
+  subtitle = excluded.subtitle,
+  church_name = excluded.church_name,
+  focus_label = excluded.focus_label,
+  focus_text = excluded.focus_text,
+  location_label = excluded.location_label,
+  location_text = excluded.location_text,
+  tone_label = excluded.tone_label,
+  tone_text = excluded.tone_text,
+  newsletter_title = excluded.newsletter_title,
+  newsletter_description = excluded.newsletter_description,
+  updated_at = now();
+
+insert into public.agenda_items (
+  title,
+  category,
+  iso_date,
+  display_date,
+  weekday,
+  time,
+  location,
+  note
+) values
+  ('Culto de Oração', 'prayer', '2026-05-20', '20 Mai', 'quarta-feira', '19h30', 'Templo principal', 'Momento de oração e estudo bíblico.'),
+  ('Culto de Domingo', 'worship', '2026-06-07', '07 Jun', 'domingo', '19h00', 'Templo principal', null),
+  ('Escola Sabatina', 'sabbath-school', '2026-06-13', '13 Jun', 'sábado', '09h00', 'Templo principal', null),
+  ('Culto de Oração', 'prayer', '2026-06-17', '17 Jun', 'quarta-feira', '19h30', 'Templo principal', null),
+  ('Culto de Domingo', 'worship', '2026-07-05', '05 Jul', 'domingo', '19h00', 'Templo principal', null),
+  ('Culto Divino', 'worship', '2026-07-11', '11 Jul', 'sábado', '10h30', 'Templo principal', null),
+  ('Culto de Oração', 'prayer', '2026-07-15', '15 Jul', 'quarta-feira', '19h30', 'Templo principal', null),
+  ('Culto de Domingo', 'worship', '2026-08-02', '02 Ago', 'domingo', '19h00', 'Templo principal', null),
+  ('Escola Sabatina', 'sabbath-school', '2026-08-08', '08 Ago', 'sábado', '09h00', 'Templo principal', null),
+  ('Culto de Oração', 'prayer', '2026-08-19', '19 Ago', 'quarta-feira', '19h30', 'Templo principal', null);
